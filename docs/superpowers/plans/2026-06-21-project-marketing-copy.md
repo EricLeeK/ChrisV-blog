@@ -1,7 +1,5 @@
 # 项目介绍营销化改写实现计划
 
-> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development（推荐）或 superpowers:executing-plans 逐任务实现此计划。步骤使用复选框（`- [ ]`）语法来跟踪进度。
-
 **目标：** 基于 9 个 GitHub 仓库的真实代码与功能，将博客项目卡片摘要和详情页正文改写为按项目类型调节营销强度的中文介绍。
 
 **架构：** 保持现有 Astro Content Collections 和 Markdown 页面结构不变，仅修改 `src/content/projects/*.md` 的 frontmatter `description` 与正文。应用型项目采用用户收益导向，开发者工具采用效率与集成导向，科研项目采用问题、方法与实验价值导向。

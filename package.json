@@ -11,6 +11,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check && node --experimental-strip-types scripts/check-source-lines.ts && npm test",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
     "preview": "astro preview",
     "astro": "astro",
     "inject:lecture-nav": "node scripts/inject-lecture-nav.js"

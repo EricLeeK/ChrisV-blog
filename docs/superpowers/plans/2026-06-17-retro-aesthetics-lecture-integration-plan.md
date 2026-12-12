@@ -1,7 +1,5 @@
 # 逆行之美学讲座系列集成实现计划
 
-> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development（推荐）或 superpowers:executing-plans 逐任务实现此计划。步骤使用复选框（`- [ ]`）语法来跟踪进度。
-
 **目标：** 将本地 `逆行美学讲座-HTML` 文件夹中的 10 页 HTML 讲解页面集成到 Astro 博客，在每页顶部添加返回博客主页的导航条，并在博客文章列表中以外链卡片形式展示入口。
 
 **架构：** HTML 页面作为静态文件放入 `public/lectures/retro-aesthetics/`，通过 Node 脚本统一注入共享导航条片段；博客侧通过新增 `externalUrl` 字段让文章卡片直接外链到 HTML 系列首页。

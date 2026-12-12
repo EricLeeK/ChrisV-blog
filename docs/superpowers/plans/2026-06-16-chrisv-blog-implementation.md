@@ -1,7 +1,5 @@
 # ChrisV Personal Blog — Implementation Plan
 
-> **For the implementing agent:** Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to execute this plan task-by-task. Steps use checkbox syntax (`- [ ]`) for progress tracking.
-
 **Goal:** Build a static personal blog for ChrisV using Astro + Tailwind CSS, faithfully applying the Ricoui design system already extracted in `themes/ricoui/`.
 
 **Architecture:** A content-first Astro static site with Tailwind CSS for styling. Content is authored in Markdown/MDX frontmatter collections for Articles, Projects, Resources, and Random notes. Shared layout components (Nav, SectionHeader, Card, Footer) are reused across pages. The Ricoui design tokens are copied into the project as CSS custom properties and Tailwind theme extensions.

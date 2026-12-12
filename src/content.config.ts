@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { isArchiveFragmentName } from './lib/archive-fragment';
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
@@ -66,7 +67,7 @@ const blogArchive = defineCollection({
     sourceAuthor: z.string(),
     sourceSite: z.string(),
     translator: z.string().optional(),
-    htmlFile: z.string().optional(),
+    htmlFile: z.string().refine(isArchiveFragmentName, '填写同目录的 HTML 文件名').optional(),
     snapshot: z.string().optional(),
   }),
 });

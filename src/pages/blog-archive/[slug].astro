@@ -4,15 +4,15 @@ import { Icon } from 'astro-icon/components';
 import type { MarkdownHeading } from 'astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { dateLabel } from '../../lib/reading';
+import { resolveArchiveFragment } from '../../lib/archive-fragment';
 export async function getStaticPaths() {
   const posts = (await getCollection('blogArchive')).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
   return posts.map((post,index) => ({params:{slug:post.id},props:{post,next:posts[index+1]}}));
 }
 interface Props { post: CollectionEntry<'blogArchive'>; next?: CollectionEntry<'blogArchive'>; }
 const { post, next } = Astro.props;
-const files = import.meta.glob('/src/content/blogArchive/*.html', {query:'?raw',import:'default',eager:true}) as Record<string,string>;
-const html = post.data.htmlFile ? files[`/src/content/blogArchive/${post.data.htmlFile}`] : undefined;
-if(post.data.htmlFile && !html) throw new Error(`未找到转存正文：${post.data.htmlFile}`);
+const files = import.meta.glob<string>('/src/content/blogArchive/*.html', {query:'?raw',import:'default',eager:true});
+const html = resolveArchiveFragment(files, post.data.htmlFile);
 const { Content, headings: markdownHeadings } = await render(post);
 const headings: MarkdownHeading[] = html ? [...html.matchAll(/<h([23]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)].map(match => ({depth:Number(match[1]),slug:match[2],text:match[3].replace(/<[^>]+>/g,'').replaceAll('&amp;','&').replaceAll('&nbsp;',' ')})) : markdownHeadings;
 const body = html ? html.replace(/<[^>]+>/g,' ') : post.body;
